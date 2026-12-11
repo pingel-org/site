@@ -331,6 +331,27 @@ Focused on open, source-grounded knowledge systems that humans and AI agents bui
 </div>
 <br>
 
+<div class="enrollment">
+    <h2 class="school">Stanford University</h2>
+    <div class="era"><a href="https://web.archive.org/web/19981202192744/http://www.stanford.edu/">stanford.edu in December 1998</a> [Wayback Machine]</div>
+    <div class="role">
+        <span class="title">Non-matriculated graduate study</span>,
+        <span class="date">1998 - 1999</span>
+        <ul>
+          <li>Five graduate courses taken for full credit through SITN, the Stanford Instructional Television Network (now Stanford Online)</li>
+          <li>CS 426 Genetic Algorithms and Genetic Programming, Koza
+            <ul>
+              <li><a href="https://gpbib.cs.ucl.ac.uk/gp-html/pingel_1998_CGA.html">Compression by Genetic Algorithm</a> [entry in the GP bibliography] in Genetic Algorithms and Genetic Programming at Stanford 1998, edited by John R. Koza, March 1998</li>
+            </ul>
+          </li>
+          <li>EE 376A Information Theory, Cover</li>
+          <li>CS 274 Representations and Algorithms for Computational Molecular Biology, Altman</li>
+          <li>CS 240B Advanced Operating Systems</li>
+        </ul>
+    </div>
+</div>
+<br>
+
 <div class="employment">
     <h2 class="company">Excite@Home</h2>
     <div class="era"><a href="https://web.archive.org/web/19991009162424/http://www.excitehome.net/">excitehome.net in October 1999</a> [Wayback Machine]</div>
@@ -377,7 +398,7 @@ Focused on open, source-grounded knowledge systems that humans and AI agents bui
         <span class="title">BS in Computer Science</span>,
         <span class="date">Fall 1992 - Summer 1996</span>
         <ul>
-          <li>BS coursework completed Summer 1996; degree conferred January 9, 1997; five additional graduate courses taken in 1998-1999 as a non-matriculated student through SITN</li>
+          <li>BS coursework completed Summer 1996; degree conferred January 9, 1997</li>
           <li>CS 199 Independent Research: Nash Equilibria of Poker, Koller</li>
           <li>CS 191 Project: Bayesian Robotic Motion Control, Sahami</li>
         </ul>
@@ -389,22 +410,18 @@ Focused on open, source-grounded knowledge systems that humans and AI agents bui
           <li>CS 221 Artificial Intelligence, Nilsson</li>
           <li>CS 221B Artificial Intelligence (Annex)</li>
           <li>CS 229 Machine Learning, Nilsson</li>
-          <li>CS 426 Genetic Algorithms and Genetic Programming, Koza</li>
-          <li>CS 274 Representations and Algorithms for Computational Molecular Biology, Altman</li>
         </ul>
         <h3>Theory</h3>
         <ul>
           <li>CS 154 Introduction to Automata and Complexity Theory, Pratt</li>
           <li>CS 157 Introduction to Logic, Genesereth</li>
           <li>CS 161 Design and Analysis of Algorithms, Guibas</li>
-          <li>EE 376A Information Theory, Cover</li>
         </ul>
         <h3>Systems</h3>
         <ul>
           <li>CS 110 Computer Systems and Assembly Language</li>
           <li>EE 182 Computer Organization, Hennessy</li>
           <li>CS 240A Operating Systems, Rosenblum</li>
-          <li>CS 240B Advanced Operating Systems</li>
         </ul>
         <h3>Programming and languages</h3>
         <ul>
@@ -425,10 +442,16 @@ Focused on open, source-grounded knowledge systems that humans and AI agents bui
 
 <script>
   // The table of contents is built from the timeline's own headings.
+  // A name that repeats (Stanford) gets a numbered anchor.
   const tocList = document.createElement('ul');
+  const usedIds = new Set();
   for (const heading of document.querySelectorAll('.timeline h2')) {
     const name = heading.textContent.trim();
-    heading.id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    let id = slug;
+    for (let n = 2; usedIds.has(id); n++) id = slug + '-' + n;
+    usedIds.add(id);
+    heading.id = id;
     const link = document.createElement('a');
     link.href = '#' + heading.id;
     link.textContent = name;
